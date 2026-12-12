@@ -13,7 +13,7 @@ btn1p = tk.CTkButton(
     fg_color = "#FF4B04",
     #top_fg_color = "#FF4B04",
     hover_color = "#FF0612",
-    command = module1.text_a)
+    command = module1.print_texta)
 btn1p.place(x = 50,y = 200)
 btn2p = tk.CTkButton(
     root,
