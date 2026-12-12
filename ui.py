@@ -2,6 +2,7 @@ import customtkinter as tk
 import subprocess
 import trying as module1
 import logic as lg
+import lgtoui as out
 
 root = tk.CTk()
 root.geometry("500x300")
@@ -12,10 +13,12 @@ root.resizable(False,False)
 #label.pack(pady=20)
 
 def choose_p1():
-    module1.print_texta(root)
+    #module1.print_texta(root)
+    out.output_num1(root)
 
 def choose_p2():
-    module1.print_textb(root)
+    #module1.print_textb(root)
+    out.output_num2(root)
 
 btn1p = tk.CTkButton(
     root,
