@@ -11,5 +11,5 @@ def output_num1(root):
 def output_num2(root):
     num2 = lg.numbers_2
     label_num2 = tk.CTkLabel(root,text = num2 ,font = ("Arial", 60))
-    label_num2.place(x = 300 , y = 100)
+    label_num2.place(x = 330 , y = 100)
     return label_num2
