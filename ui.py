@@ -5,7 +5,7 @@ import logic as lg
 import lgtoui as out
 
 root = tk.CTk()
-root.geometry("500x300")
+root.geometry("540x300")
 root.title("ランダムバトル")
 root.resizable(False,False)
 
@@ -27,7 +27,8 @@ btn1p = tk.CTkButton(
     #top_fg_color = "#FF4B04",
     hover_color = "#FF0612",
     command = choose_p1,font = ("Arial", 22))
-btn1p.place(x = 50,y = 200)
+btn1p.place(x = 50,y = 160)
+
 btn2p = tk.CTkButton(
     root,
     text = "2Pの数字を抽選",
@@ -35,10 +36,18 @@ btn2p = tk.CTkButton(
     #top_fg_color = "#3795FF",
     hover_color = "#530FFF",
     command = choose_p2,font = ("Arial", 22))
-btn2p.place(x = 280,y = 200)
+btn2p.place(x = 280,y = 160)
 
-if lg.debug_num == 2:
-    Label_winner = tk.CTklabel(root,text = f"{}Pの勝ちです！",font = ("Arial", 200))
-    Label_winner.place(x = 150,y = 250)
+label_p1 = tk.CTkLabel(root,text = "履歴 : ",font = ("Arial", 13))
+label_p1.place(x = 50, y = 130)
+
+label_p2 = tk.CTkLabel(root,text = "履歴 : ",font = ("Arial", 13))
+label_p2.place(x = 280, y = 130)
+#if out.debug_num == 2:
+   #label_winner = tk.CTkLabel(root,text = out.judge_winner,font = ("Arial", 200))
+   #label_winner.place(x = 150,y = 250)
+    #else:
+        #label_winner = tk.CTkLabel(root,text = "判定できません。")
+        #label_winner.place(x = 150,y = 250)
 
 root.mainloop()
