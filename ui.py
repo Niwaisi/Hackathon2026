@@ -37,4 +37,8 @@ btn2p = tk.CTkButton(
     command = choose_p2,font = ("Arial", 22))
 btn2p.place(x = 280,y = 200)
 
+if lg.debug_num == 2:
+    Label_winner = tk.CTklabel(root,text = f"{}Pの勝ちです！",font = ("Arial", 200))
+    Label_winner.place(x = 150,y = 250)
+
 root.mainloop()
