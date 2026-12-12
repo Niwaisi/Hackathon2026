@@ -38,11 +38,15 @@ btn2p = tk.CTkButton(
     command = choose_p2,font = ("Arial", 22))
 btn2p.place(x = 280,y = 160)
 
-label_p1 = tk.CTkLabel(root,text = "履歴 : ",font = ("Arial", 13))
+label_p1 = tk.CTkLabel(root,text = "履歴 : " + str(out.p1_history),font = ("Arial", 13))
+label_p1_hs = tk.CTkLabel(root,text = out.p1_history,font = ("Arial", 13))
 label_p1.place(x = 50, y = 130)
+label_p1_hs.place(x = 90, y = 130)
 
-label_p2 = tk.CTkLabel(root,text = "履歴 : ",font = ("Arial", 13))
+label_p2 = tk.CTkLabel(root,text = "履歴 : " + str(out.p2_history),font = ("Arial", 13))
+label_p2_hs = tk.CTkLabel(root,text = out.p2_history,font = ("Arial", 13))
 label_p2.place(x = 280, y = 130)
+label_p2_hs.place(x = 320, y = 130)
 #if out.debug_num == 2:
    #label_winner = tk.CTkLabel(root,text = out.judge_winner,font = ("Arial", 200))
    #label_winner.place(x = 150,y = 250)

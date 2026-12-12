@@ -7,8 +7,10 @@ count1 = 0
 count2 = 0
 p1_sum = 0
 p2_sum = 0
+p1_history = []
+p2_history = []
 
-def judge_winner(numbers_1, numbers_2,root):
+def judge_winner_out(numbers_1, numbers_2,root):
     global debug_num
     global count1
     global count2
@@ -16,15 +18,11 @@ def judge_winner(numbers_1, numbers_2,root):
         if numbers_1 > numbers_2:
             label_winner = tk.CTkLabel(root,text = "1Pの勝ちです！",font = ("Arial", 20))
             label_winner.place(x = 195, y = 250)
-            debug_num += 1
-            count1 += 1
             return label_winner
 
         elif numbers_1 < numbers_2:
             label_winner = tk.CTkLabel(root,text = "2Pの勝ちです！",font = ("Arial", 20))
             label_winner.place(x = 195, y = 250)
-            debug_num += 1
-            count2 += 1
             return label_winner
         else:
             label_winner = tk.CTkLabel(root,text = "引き分けです！",font = ("Arial", 20))
@@ -44,9 +42,11 @@ def output_num1(root):
         debug_num += 1
         p1_sum += num1
         count1 += 1
+        p1_history.append(num1)
         label_num1 = tk.CTkLabel(root,text = p1_sum ,font = ("Arial", 80))
         label_num1.place(x = 100 , y = 40)
-        judge_winner(p1_sum, p2_sum, root)
+        judge_winner_out(p1_sum, p2_sum, root)
+        print("1p:" , p1_history)
         return label_num1
     
 
@@ -63,7 +63,9 @@ def output_num2(root):
         debug_num += 1
         p2_sum += num2
         count2 += 1
+        p2_history.append(num2)
         label_num2 = tk.CTkLabel(root,text = p2_sum ,font = ("Arial", 80))
         label_num2.place(x = 330 , y = 40)
-        judge_winner(p1_sum, p2_sum, root)
+        judge_winner_out(p1_sum, p2_sum, root)
+        print("2p:" , p2_history)
         return label_num2
