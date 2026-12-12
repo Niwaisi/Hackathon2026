@@ -1,8 +1,14 @@
 import random
 
+numbers_1 = 0
+numbers_2 = 0
+history_1 = []
+history_2 = []
+
+
 def draw_number():
-    dice = random.randint(1,7)
-    return dice
+    drawn_number = random.randint(1,7)
+    return drawn_number
 
 def calculate_point(dice):
     if dice == 1:
