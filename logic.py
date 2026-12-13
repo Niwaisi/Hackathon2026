@@ -1,10 +1,20 @@
 import random
 
+dice = 0
+score = 0
+point = 0
+p1_history = []
+p2_history = []
+
 def draw_number():
+    global dice
     dice = random.randint(1,7)
     return dice
 
-def calculate_point(dice):
+def calculate_point():
+    global dice
+    global point
+    dice = draw_number()
     if dice == 1:
         point = dice * 2
     elif dice == 2:
@@ -29,10 +39,10 @@ def check_fever(history):
         return False
     
 def calculate_score(history):
-    score = 0
+    global score
 
     for dice in history:
-        score += calculate_point(dice)
+        score += calculate_point()
     if check_fever(history):
         score *= 100000
     return score

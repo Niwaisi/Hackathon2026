@@ -41,7 +41,7 @@ def output_num1(root):
         label_winner.place(x = 20, y = 230)
         return label_winner
     else:
-        num1 = lg.draw_number()
+        num1 = lg.calculate_point()
         debug_num += 1
         p1_sum += num1
         count1 += 1
@@ -65,7 +65,7 @@ def output_num2(root):
         label_winner.place(x = 270, y = 230)
         return label_winner
     else:
-        num2 = lg.draw_number()
+        num2 = lg.calculate_point()
         debug_num += 1
         p2_sum += num2
         count2 += 1
