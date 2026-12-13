@@ -10,21 +10,21 @@ def draw_number():
     drawn_number = random.randint(1,7)
     return drawn_number
 
-def calculate_point(dice):
-    if dice == 1:
-        point = dice * 2
-    elif dice == 2:
-        point = dice * 4
-    elif dice == 3:
-        point = dice * 9
-    elif dice == 4:
-        point = dice * 8
-    elif dice == 5:
-        point = dice * 5
-    elif dice == 6:
-        point = dice *6
-    elif dice == 7:
-        point = dice *4
+def calculate_point(drawn_number):
+    if drawn_number == 1:
+        point = drawn_number * 2
+    elif drawn_number == 2:
+        point = drawn_number * 4
+    elif drawn_number == 3:
+        point = drawn_number * 9
+    elif drawn_number == 4:
+        point = drawn_number * 8
+    elif drawn_number == 5:
+        point = drawn_number * 5
+    elif drawn_number == 6:
+        point = drawn_number *6
+    elif drawn_number == 7:
+        point = drawn_number *4
     return point
 
 def check_fever(history):
