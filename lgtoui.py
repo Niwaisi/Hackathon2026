@@ -60,9 +60,6 @@ def output_num1(root):
         p1_sum += num1
         count1 += 1
         p1_history.append(num1)
-        label_num1 = tk.CTkLabel(root,text = "Sample",font= ("Arial",1))
-        label_num1.place(x = 1000 , y = 1000)
-        label_num1.place_forget()
         label_num1 = tk.CTkLabel(root,text = p1_sum ,font = ("Arial", 80))
         label_num1.place(x = 90 , y = 70)
         judge_winner_out(p1_sum, p2_sum, root)
@@ -92,9 +89,6 @@ def output_num2(root):
         p2_sum += num2
         count2 += 1
         p2_history.append(num2)
-        label_num2 = tk.CTkLabel(root,text = "Sample",font= ("Arial",1))
-        label_num2.place(x=1000,y=1000)
-        label_num2.place_forget()
         label_num2 = tk.CTkLabel(root,text = p2_sum ,font = ("Arial", 80))
         label_num2.place(x = 320 , y = 70)
         judge_winner_out(p1_sum, p2_sum, root)
