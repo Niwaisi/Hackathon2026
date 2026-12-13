@@ -17,7 +17,8 @@ def decide_count():
     selected_count = int(selected_count)
     out.sel_sum = selected_count
     label_count = tk.CTkLabel(root,text = f"{selected_count}回抽選します。",font = ("Arial", 15))
-    label_count.place(x = 150, y = 40)
+    label_count.place(x = 200, y = 40)
+    #out.cel_btn_ct += 1
     return selected_count
 
 entry = tk.CTkEntry(root,placeholder_text = "抽選回数を入力")
@@ -36,18 +37,18 @@ def choose_p2():
 btn1p = tk.CTkButton(
     root,
     text = "1Pの数字を抽選",
-    fg_color = "#FF4B04",
+    fg_color = "#FF0612",
     #top_fg_color = "#FF4B04",
-    hover_color = "#FF0612",
+    hover_color = "#FF4B04",
     command = choose_p1,font = ("Arial", 22))
-btn1p.place(x = 50,y = 190)
+btn1p.place(x = 40,y = 190)
 
 btn2p = tk.CTkButton(
     root,
     text = "2Pの数字を抽選",
-    fg_color = "#3795FF",
+    fg_color = "#530FFF",
     #top_fg_color = "#3795FF",
-    hover_color = "#530FFF",
+    hover_color = "#3795FF",
     command = choose_p2,font = ("Arial", 22))
 btn2p.place(x = 280,y = 190)
 
