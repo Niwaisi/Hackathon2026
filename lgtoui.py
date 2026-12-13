@@ -9,8 +9,11 @@ count2 = 0
 p1_sum = 0
 p2_sum = 0
 cel_btn_ct = 0
+sin_sig = 0
 p1_history = []
 p2_history = []
+
+dinamic_mode = False
 
 def judge_winner_out(numbers_1, numbers_2,root):
     global debug_num
@@ -48,7 +51,11 @@ def output_num1(root):
         label_winner.place(x = 20, y = 230)
         return label_winner
     else:
-        num1 = lg.calculate_point()
+        if dinamic_mode == True:
+            num1 = lg.calculate_point()
+        else:
+            num1 = lg.draw_number()
+        print(num1)
         debug_num += 1
         p1_sum += num1
         count1 += 1
@@ -59,6 +66,7 @@ def output_num1(root):
         label_p1_hs = tk.CTkLabel(root,text = p1_history,font = ("Arial", 13))
         label_p1_hs.place(x = 80, y = 160)
         print("1p:" , p1_history)
+        print(num1)
         return label_num1
     
 
@@ -72,7 +80,11 @@ def output_num2(root):
         label_winner.place(x = 270, y = 230)
         return label_winner
     else:
-        num2 = lg.calculate_point()
+        if dinamic_mode == True:
+            num2 = lg.calculate_point()
+        else:
+            num2 = lg.draw_number()
+        print(num2)
         debug_num += 1
         p2_sum += num2
         count2 += 1
@@ -83,4 +95,5 @@ def output_num2(root):
         label_p2_hs = tk.CTkLabel(root,text = p2_history,font = ("Arial", 13))
         label_p2_hs.place(x = 310, y = 160)
         print("2p:" , p2_history)
+        print(num2)
         return label_num2

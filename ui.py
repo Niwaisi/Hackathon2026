@@ -12,6 +12,8 @@ root.resizable(False,False)
 #label = tk.CTkLabel(root,text=module1.text_a)
 #label.pack(pady=20)
 
+
+
 def decide_count():
     selected_count = entry.get()
     selected_count = int(selected_count)
@@ -21,10 +23,20 @@ def decide_count():
     #out.cel_btn_ct += 1
     return selected_count
 
+def toggle_mode():
+    if cbx.get():
+        out.dinamic_mode = True
+        print(out.dinamic_mode)
+    else:
+        out.dinamic_mode = False
+        print(out.dinamic_mode)
+
 entry = tk.CTkEntry(root,placeholder_text = "抽選回数を入力")
-entry.place(x = 120,y = 10)
+entry.place(x = 40,y = 10)
 btn = tk.CTkButton(root,text = "抽選回数を決定",command = decide_count)
-btn.place(x = 280,y = 10)
+btn.place(x = 200,y = 10)
+cbx = tk.CTkCheckBox(root,text = "ダイナミックモード",command = toggle_mode)
+cbx.place(x = 370, y = 12)
 
 def choose_p1():
     #module1.print_texta(root)

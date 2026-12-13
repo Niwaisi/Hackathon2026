@@ -1,20 +1,15 @@
 import random
 
-dice = 0
 score = 0
-point = 0
 p1_history = []
 p2_history = []
 
 def draw_number():
-    global dice
-    dice = random.randint(1,7)
-    return dice
+    return random.randint(1,7) 
 
 def calculate_point():
-    global dice
-    global point
     dice = draw_number()
+    print("hello")
     if dice == 1:
         point = dice * 2
     elif dice == 2:
