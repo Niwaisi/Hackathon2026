@@ -1,68 +1,52 @@
 import random
 
-history = []  #最初に空のリストを用意する
-history_1 = []
-numbers_1 = 0
-numbers_2 = 0
+score = 0
+p1_history = []
+p2_history = []
 
+def draw_number():
+    return random.randint(1,7) 
 
-for i in range(3):
-    dice = random.randint(1, 7)
+def calculate_point():
+    dice = draw_number()
+    print("hello")
     if dice == 1:
-        dice *= 2
-    if dice  == 2:
-        dice *= 4
-    if dice  == 3:
-        dice *= 9
-    if dice  == 4:
-        dice *= 8
-    if dice  == 2:
-        dice *= 5
-    if dice  == 2:
-       dice *= 6
-    if dice  == 2:
-        dice *= 4
+        point = dice * random.randint(-5,5)
+    elif dice == 2:
+        point = dice * random.randint(-5,5)
+    elif dice == 3:
+        point = dice * random.randint(-5,5)
+    elif dice == 4:
+        point = dice * random.randint(-5,5)
+    elif dice == 5:
+        point = dice * random.randint(-5,5)
+    elif dice == 6:
+        point = dice * random.randint(-5,5)
+    elif dice == 7:
+        point = dice * random.randint(-5,5)
+    return point
+
+def check_fever(history):
+
+    if len(history) == 3 and all(x == 7 for x in history):
+        return True
+    else:
+        return False
     
-    numbers_1 = numbers_1 + dice
-    history.append(dice)  # ← 2. 出た数字をリストの末尾に追加する
+def calculate_score(history):
+    global score
 
-    print("これまでの履歴:", history)  #リストの中身を表示する
-print("合計:", numbers_1)
+    for dice in history:
+        score += calculate_point()
+    if check_fever(history):
+        score *= 100000
+    return score
 
+def judge_winner(numbers_1, numbers_2):
+    if numbers_1 > numbers_2:
+        return "1Pの勝ちです！"
 
-for i in range(3):
-    dice = random.randint(1, 7)
-    if dice == 1:
-            dice *= 2
-    if dice  == 2:
-            dice *= 4
-    if dice  == 3:
-            dice *= 10
-    if dice  == 4:
-            dice *= 8
-    if dice  == 2:
-            dice *= 5
-    if dice  == 2:
-           dice *= 6
-    if dice  == 2:
-            dice *= 4
-    numbers_2 = numbers_2 + dice
-    history_1.append(dice)  #出た数字をリストの末尾に追加する
-
-    print("これまでの履歴:", history_1)  #リストの中身を表示する
-print("合計:", numbers_2)
-
-
-if all(x == 7 for x in history):
-    print("フィーバー！全部7なので合計が100000倍！")
-    numbers_1 *= 100000  
-    print("合計:", numbers_1)
-
-
-if numbers_1 > numbers_2:
-    print("1Pの勝ちです！")
-else:
-    print("2Pの勝ちです！")
-
-
-
+    elif numbers_1 < numbers_2:
+        return "2Pの勝ちです！"
+    else:
+        return "引き分けです！"
