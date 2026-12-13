@@ -11,19 +11,19 @@ def calculate_point():
     dice = draw_number()
     print("hello")
     if dice == 1:
-        point = dice * 2
+        point = dice * random.randint(-5,5)
     elif dice == 2:
-        point = dice * 4
+        point = dice * random.randint(-5,5)
     elif dice == 3:
-        point = dice * 9
+        point = dice * random.randint(-5,5)
     elif dice == 4:
-        point = dice * 8
+        point = dice * random.randint(-5,5)
     elif dice == 5:
-        point = dice * 5
+        point = dice * random.randint(-5,5)
     elif dice == 6:
-        point = dice *6
+        point = dice * random.randint(-5,5)
     elif dice == 7:
-        point = dice *4
+        point = dice * random.randint(-5,5)
     return point
 
 def check_fever(history):
